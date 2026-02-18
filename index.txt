@@ -1,0 +1,42 @@
+stringify(accounts));
+renderAccounts();
+
+let tx=document.createElement("div");
+tx.className="card";
+tx.innerHTML=`Sent €${amt} to ${iban}`;
+document.getElementById("history").prepend(tx);
+
+showAlert("Debit Alert: €"+amt);
+}
+
+function showAlert(text){
+let alert=document.getElementById("alert");
+alert.innerText=text;
+alert.classList.remove("hidden");
+setTimeout(()=>alert.classList.add("hidden"),3000);
+}
+
+function showTab(tab){
+["accountsTab","transferTab","historyTab"].forEach(t=>{
+document.getElementById(t).classList.add("hidden");
+});
+document.getElementById(tab).classList.remove("hidden");
+}
+
+function logout(){
+localStorage.removeItem("activeUser");
+location.reload();
+}
+
+function genAcc(){
+return Math.floor(1000000000+Math.random()*9000000000);
+}
+
+function emailInput(){return document.getElementById("email").value}
+function passwordInput(){return document.getElementById("password").value}
+
+if(localStorage.getItem("activeUser")) openApp();
+</script>
+
+</body>
+</html>
